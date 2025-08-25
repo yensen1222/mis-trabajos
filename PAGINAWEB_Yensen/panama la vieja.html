@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Quiz de Panamá la Vieja</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fefefe;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #ccc;
+  }
+  h1 {
+    color: #d32f2f;
+    text-align: center;
+  }
+  .question {
+    margin-bottom: 20px;
+  }
+  .options label {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  button {
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #b71c1c;
+  }
+  #result {
+    margin-top: 30px;
+    padding: 15px;
+    background: #e3f2fd;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Quiz de Panamá la Vieja</h1>
+
+<div id="quiz-container"></div>
+
+<button id="submit-btn">Enviar respuestas</button>
+
+<div id="result" style="display:none;"></div>
+
+<script>
+const preguntas = [
+  { enunciado: "¿Qué es Panamá la Vieja?", opciones: ["Una ciudad moderna", "Un sitio arqueológico", "Una playa turística"], correcta: 1 },
+  { enunciado: "¿Cuándo fue fundada Panamá la Vieja?", opciones: ["1519", "1600", "1492"], correcta: 0 },
+  { enunciado: "¿Quién fundó Panamá la Vieja?", opciones: ["Cristóbal Colón", "Vasco Núñez de Balboa", "Pedro Arias Dávila"], correcta: 2 },
+  { enunciado: "¿Dónde está ubicada Panamá la Vieja?", opciones: ["Colón", "Ciudad de Panamá", "David"], correcta: 1 },
+  { enunciado: "¿Qué función tuvo Panamá la Vieja?", opciones: ["Fábrica de barcos", "Centro turístico", "Centro comercial y de tránsito"], correcta: 2 },
+  { enunciado: "¿Quién atacó la ciudad en 1671?", opciones: ["Henry Morgan", "Francis Drake", "Pizarro"], correcta: 0 },
+  { enunciado: "¿Qué hizo el gobernador durante el ataque?", opciones: ["Se rindió", "Huyó", "Mandó quemar la ciudad"], correcta: 2 },
+  { enunciado: "¿Qué estructura destaca en las ruinas?", opciones: ["Torre de la Catedral", "Castillo", "Templo maya"], correcta: 0 },
+  { enunciado: "¿Qué rutas unían la ciudad con el Atlántico?", opciones: ["Camino Real y Camino de Cruces", "Ruta del Oro", "Ruta de los Andes"], correcta: 0 },
+  { enunciado: "¿Qué pasó tras su destrucción?", opciones: ["Fue reconstruida", "Se abandonó", "La ciudad fue trasladada"], correcta: 2 },
+  { enunciado: "¿Dónde se reubicó la ciudad?", opciones: ["Chiriquí", "Casco Antiguo", "Isla Taboga"], correcta: 1 },
+  { enunciado: "¿Qué se puede visitar hoy?", opciones: ["Ruinas y museo", "Solo playa", "Nada"], correcta: 0 },
+  { enunciado: "¿Qué día se celebra su aniversario?", opciones: ["3 de noviembre", "15 de agosto", "28 de noviembre"], correcta: 1 },
+  { enunciado: "¿Qué museo la acompaña?", opciones: ["Museo del Canal", "Museo de Panamá Viejo", "Museo Afroantillano"], correcta: 1 },
+  { enunciado: "¿Qué institución la protege?", opciones: ["Municipio de Panamá", "Patronato Panamá Viejo", "Ministerio de Cultura"], correcta: 1 },
+  { enunciado: "¿Es Patrimonio de la Humanidad?", opciones: ["Sí", "No", "Solo el Casco Antiguo"], correcta: 0 },
+  { enunciado: "¿Qué estilo tiene su arquitectura?", opciones: ["Colonial española", "Moderna", "Romana"], correcta: 0 },
+  { enunciado: "¿Qué materiales usaban en sus construcciones?", opciones: ["Vidrio", "Piedra y ladrillo", "Acero"], correcta: 1 },
+  { enunciado: "¿Qué papel jugó en la conquista del Perú?", opciones: ["Ninguno", "Punto de defensa", "Punto de partida clave"], correcta: 2 },
+  { enunciado: "¿Qué aprendemos al visitarla?", opciones: ["Geografía", "Historia y cultura", "Turismo y playas"], correcta: 1 }
+];
+
+const quizContainer = document.getElementById("quiz-container");
+const submitBtn = document.getElementById("submit-btn");
+const resultDiv = document.getElementById("result");
+
+function crearQuiz() {
+  preguntas.forEach((pregunta, index) => {
+    const divPregunta = document.createElement("div");
+    divPregunta.classList.add("question");
+
+    const p = document.createElement("p");
+    p.textContent = `${index + 1}. ${pregunta.enunciado}`;
+    divPregunta.appendChild(p);
+
+    const opcionesDiv = document.createElement("div");
+    opcionesDiv.classList.add("options");
+
+    pregunta.opciones.forEach((opcion, i) => {
+      const label = document.createElement("label");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = `pregunta${index}`;
+      radio.value = i;
+      label.appendChild(radio);
+      label.appendChild(document.createTextNode(opcion));
+      opcionesDiv.appendChild(label);
+    });
+
+    divPregunta.appendChild(opcionesDiv);
+    quizContainer.appendChild(divPregunta);
+  });
+}
+
+function calcularResultado() {
+  let correctas = 0;
+  let incorrectas = 0;
+
+  for (let i = 0; i < preguntas.length; i++) {
+    const radios = document.getElementsByName(`pregunta${i}`);
+    let respuestaSeleccionada = -1;
+
+    for (const radio of radios) {
+      if (radio.checked) {
+        respuestaSeleccionada = parseInt(radio.value);
+        break;
+      }
+    }
+
+    if (respuestaSeleccionada === preguntas[i].correcta) {
+      correctas++;
+    } else {
+      incorrectas++;
+    }
+  }
+
+  const puntaje = Math.round((correctas / preguntas.length) * 100);
+
+  resultDiv.style.display = "block";
+  resultDiv.innerHTML = `
+    <h2>Resultados</h2>
+    <p>Respuestas correctas: <strong>${correctas}</strong></p>
+    <p>Respuestas incorrectas: <strong>${incorrectas}</strong></p>
+    <p>Puntaje final: <strong>${puntaje}%</strong></p>
+  `;
+}
+
+submitBtn.addEventListener("click", () => {
+  calcularResultado();
+});
+
+crearQuiz();
+</script>
+
+</body>
+</html>

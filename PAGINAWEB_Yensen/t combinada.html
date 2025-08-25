@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tabla Combinada Ampliada</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f9ff;
+      padding: 30px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 25px;
+    }
+    table {
+      width: 90%;
+      margin: auto;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background-color: #2980b9;
+      color: #fff;
+    }
+    td {
+      background-color: #ecf6ff;
+    }
+    tr:hover td {
+      background-color: #d6ebff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Catálogo de Productos Combinado</h1>
+
+  <table>
+    <tr>
+      <th rowspan="2">Categoría</th>
+      <th rowspan="2">Subcategoría</th>
+      <th colspan="2">Producto</th>
+    </tr>
+    <tr>
+      <th>Nombre</th>
+      <th>Precio</th>
+    </tr>
+
+    <!-- Categoría: Tecnología -->
+    <tr>
+      <td rowspan="4">Tecnología</td>
+      <td>Audífonos</td>
+      <td>Audífonos Bluetooth</td>
+      <td>$15.50</td>
+    </tr>
+    <tr>
+      <td>Accesorios</td>
+      <td>Mouse Inalámbrico</td>
+      <td>$14.30</td>
+    </tr>
+    <tr>
+      <td>Wearables</td>
+      <td>Reloj Digital</td>
+      <td>$22.90</td>
+    </tr>
+    <tr>
+      <td>Almacenamiento</td>
+      <td>Memoria USB 64GB</td>
+      <td>$9.99</td>
+    </tr>
+
+    <!-- Categoría: Ropa -->
+    <tr>
+      <td rowspan="3">Ropa</td>
+      <td>Hombre</td>
+      <td>Camisa Blanca</td>
+      <td>$19.99</td>
+    </tr>
+    <tr>
+      <td>Mujer</td>
+      <td>Bolso de Mano</td>
+      <td>$29.99</td>
+    </tr>
+    <tr>
+      <td>Accesorios</td>
+      <td>Lentes de Sol</td>
+      <td>$9.99</td>
+    </tr>
+
+    <!-- Categoría: Escolar -->
+    <tr>
+      <td rowspan="3">Escolar</td>
+      <td>Mochilas</td>
+      <td>Mochila Escolar</td>
+      <td>$25.00</td>
+    </tr>
+    <tr>
+      <td>Papelería</td>
+      <td>Cuaderno Universitario</td>
+      <td>$3.50</td>
+    </tr>
+    <tr>
+      <td>Útiles</td>
+      <td>Estuche con Lápices</td>
+      <td>$6.75</td>
+    </tr>
+
+    <!-- Categoría: Hogar -->
+    <tr>
+      <td rowspan="2">Hogar</td>
+      <td>Cocina</td>
+      <td>Botella Térmica</td>
+      <td>$12.75</td>
+    </tr>
+    <tr>
+      <td>Decoración</td>
+      <td>Portarretrato Madera</td>
+      <td>$11.20</td>
+    </tr>
+  </table>
+
+</body>
+</html>
+

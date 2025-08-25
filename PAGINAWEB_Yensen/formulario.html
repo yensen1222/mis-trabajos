@@ -1,0 +1,112 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Información para Jóvenes</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffcccc; /* Fondo rojo clarito */
+            padding: 20px;
+            color: #000;
+        }
+        form {
+            background-color: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(255, 99, 71, 0.3);
+            color: black;
+        }
+        h2 {
+            color: #cc0033; /* rojo oscuro */
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 16px;
+            border: 2px solid #cc0033; /* Líneas rojo oscuro */
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #990022;
+            outline: none;
+            box-shadow: 0 0 8px #990022;
+        }
+        input[type="submit"] {
+            background-color: #cc0033; /* Botón rojo oscuro */
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #990022;
+        }
+        label {
+            font-weight: bold;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<form>
+    <h2>📝 Formulario de Información para Jóvenes</h2>
+
+    <label for="nombre">👤 Nombre completo:</label>
+    <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo">
+
+    <label for="edad">🎂 Edad:</label>
+    <input type="number" id="edad" name="edad" placeholder="Tu edad">
+
+    <label for="genero">🚻 Género:</label>
+    <select id="genero" name="genero">
+        <option value="">Seleccione...</option>
+        <option value="masculino">Masculino</option>
+        <option value="femenino">Femenino</option>
+        <option value="otro">Otro</option>
+        <option value="prefiero-no-decirlo">Prefiero no decirlo</option>
+    </select>
+
+    <label for="fechaNacimiento">📅 Fecha de nacimiento:</label>
+    <input type="date" id="fechaNacimiento" name="fechaNacimiento">
+
+    <label for="email">📧 Correo electrónico:</label>
+    <input type="email" id="email" name="email" placeholder="ejemplo@correo.com">
+
+    <label for="telefono">📞 Teléfono:</label>
+    <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000">
+
+    <label for="centro">🏫 Centro educativo:</label>
+    <input type="text" id="centro" name="centro" placeholder="Nombre del centro">
+
+    <label for="grado">🎓 Grado/Nivel:</label>
+    <input type="text" id="grado" name="grado" placeholder="Ejemplo: 3º ESO">
+
+    <label for="intereses">⭐ Intereses personales:</label>
+    <textarea id="intereses" name="intereses" placeholder="Ejemplo: Deportes, música, tecnología..."></textarea>
+
+    <label for="redes">📱 Redes sociales (Instagram, TikTok, etc):</label>
+    <input type="text" id="redes" name="redes" placeholder="@usuario">
+
+    <label for="contactoEmergencia">🆘 Nombre de contacto de emergencia:</label>
+    <input type="text" id="contactoEmergencia" name="contactoEmergencia" placeholder="Nombre completo">
+
+    <label for="telefonoEmergencia">📲 Teléfono de emergencia:</label>
+    <input type="tel" id="telefonoEmergencia" name="telefonoEmergencia" placeholder="+34 600 000 001">
+
+    <input type="submit" value="🚀 Enviar">
+</form>
+
+</body>
+</html>
+
